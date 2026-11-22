@@ -38,6 +38,12 @@ public class CatTest {
         List<String> actual = cat.getFood();
 
         assertEquals(expected, actual);
+    }
+
+    @Test
+    public void getFoodDelegatesToEatMeatTest() throws Exception {
+        cat.getFood();
+
         Mockito.verify(felineMock, Mockito.times(1)).eatMeat();
     }
 

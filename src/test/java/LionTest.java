@@ -32,8 +32,17 @@ public class LionTest {
         Lion lion = new Lion("Самец", felineMock);
 
         assertEquals(2, lion.getKittens());
+    }
+
+    @Test
+    public void getKittensDelegatesToFeline() throws Exception {
+        Lion lion = new Lion("Самец", felineMock);
+
+        lion.getKittens();
+
         Mockito.verify(felineMock, Mockito.times(1)).getKittens();
     }
+
 
     @Test
     public void getFoodToFelineWithPredator() throws Exception {
@@ -43,8 +52,17 @@ public class LionTest {
         Lion lion = new Lion("Самка", felineMock);
 
         assertEquals(expected, lion.getFood());
-        Mockito.verify(felineMock,  Mockito.times(1)).getFood("Хищник");
     }
+
+    @Test
+    public void getFoodDelegatesToFelineWithPredatorArgument() throws Exception {
+        Lion lion = new Lion("Самка", felineMock);
+
+        lion.getFood();
+
+        Mockito.verify(felineMock, Mockito.times(1)).getFood("Хищник");
+    }
+
 
     @Test
     public void doesHaveManeMaleReturnsTrue() throws Exception {
